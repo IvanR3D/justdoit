@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <title>Just Do It - No Nonsense Todo App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Just do it</h1>
+            <p class="subtitle">No excuses. No bullshit. Just tasks.</p>
+            <button class="help-btn" id="aboutBtn">
+                <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </button>
+        </header>
+        
+        <div class="motivational-message" id="motivationalMessage">
+            Stop procrastinating and do something already!
+        </div>
+        
+        <main>
+            <div class="task-input-container">
+                <div class="input-group">
+                    <input type="text" class="task-input" id="taskInput" placeholder="Add a new task...">
+                    <button class="add-btn" id="addTaskBtn">
+                        <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                        </svg>
+                        Add
+                    </button>
+                </div>
+                <div class="error-message" id="taskError">I know you want to focus on the task, but at least write it!</div>
+                
+                <div class="categories-container" id="categoriesContainer">
+                    <!-- Categories will be dynamically added here -->
+                </div>
+                
+                <button class="add-category-btn" id="addCategoryBtn">
+                    <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    Add Category
+                </button>
+            </div>
+            
+            <div class="tasks-header">
+                <h2 class="tasks-title">Tasks</h2>
+                <button class="clear-completed-btn" id="clearCompletedBtn" disabled>
+                    <svg class="icon-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                    Clear Completed
+                </button>
+            </div>
+            
+            <div class="tasks-container" id="tasksContainer">
+                <!-- Tasks will be dynamically added here -->
+            </div>
+        </main>
+    </div>
+    
+    <!-- About Modal -->
+    <div class="modal" id="aboutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">About Just Do It</h2>
+                <button class="close-modal" id="closeAboutModal">&times;</button>
+            </div>
+            <div class="about-content">
+                <p>
+                    Most people waste too much time setting up complex todo list apps and spend zero time actually doing their tasks.
+                </p>
+                <p>
+                    <strong>Just Do It</strong> is a minimalist, no-nonsense todo app designed to motivate you to stop organizing and start doing.
+                </p>
+                <p>
+                    No fancy features. No overwhelming options. Just a simple list with a bit of passive-aggressive motivation to keep you moving.
+                </p>
+                
+                <div class="unfeatures">
+                    <h3>Unfeatures (Things We Don't Have)</h3>
+                    <ul>
+                        <li>
+                            <span class="icon">❌</span>
+                            <span>User account. I don't care who you are.</span>
+                        </li>
+                        <li>
+                            <span class="icon">❌</span>
+                            <span>Collaboration. We don't need more social feature-bullshit. Stop sharing tasks, go and share a beer and set tasks independently.</span>
+                        </li>
+                        <li>
+                            <span class="icon">❌</span>
+                            <span>Stats and Achievements. Seriously? Grow up!</span>
+                        </li>
+                        <li>
+                            <span class="icon">❌</span>
+                            <span>Ads. I like the money, but hate the ads as much as you. If you want to support this idea, you can <a href="#" class="donate-link">donate here</a>.</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <p class="italic">
+                    Stop reading this and go complete a task.
+                </p>
+            </div>
+            <button class="modal-btn modal-btn-primary" id="aboutGotItBtn">Got it</button>
+        </div>
+    </div>
+    
+    <!-- Add Category Modal -->
+    <div class="modal" id="categoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">New Category</h2>
+                <button class="close-modal" id="closeCategoryModal">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Category Name</label>
+                <input type="text" class="form-input" id="categoryNameInput" placeholder="e.g., Fitness, Study">
+                <div class="error-message" id="categoryError">I know you want to organize, but at least give your category a name!</div>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Color</label>
+                <div class="color-input-group">
+                    <input type="color" class="color-input" id="categoryColorInput">
+                    <span id="colorValue">#000000</span>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-cancel" id="cancelCategoryBtn">Cancel</button>
+                <button class="modal-btn modal-btn-primary" id="createCategoryBtn">Create</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Change Category Modal -->
+    <div class="modal" id="changeCategoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Change Category</h2>
+                <button class="close-modal" id="closeChangeCategoryModal">&times;</button>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Select a new category for this task:</label>
+                <div class="category-selector" id="categorySelector">
+                    <!-- Categories will be dynamically added here -->
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-cancel" id="cancelChangeCategoryBtn">Cancel</button>
+                <button class="modal-btn modal-btn-primary" id="confirmChangeCategoryBtn">Change</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <p>Made with a bit of hate by <a href="https://ivanr3d.com?utm_source=justdoit">Ivan R. Artiles</a></p>
+            <p class="github-link">
+                <svg class="github-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.161 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+                </svg>
+                <a href="https://github.com/IvanR3D/justdoit" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            </p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
